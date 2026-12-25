@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ЗИН "О МЕЛОЧАХ" — Ника Родионова</title>
+  <meta name="description" content="Интерактивный аудио-зин Ники Родионовой ЗИН &quot;О МЕЛОЧАХ&quot; (2026). 11 разворотов, синхронизированных с саунд-артом." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="state-cover">
+  <!-- Subtle archival paper grain overlay -->
+  <svg class="grain-filter" aria-hidden="true" width="0" height="0">
+    <filter id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+  </svg>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Minimalist gallery header -->
+  <header class="gallery-header">
+    <button class="brand" id="brandBtn" type="button" title="К обложке">
+      <span class="brand-title">ЗИН "О МЕЛОЧАХ"</span>
+      <span class="brand-sep" aria-hidden="true">·</span>
+      <span class="brand-author">Ника Родионова, 2026</span>
+    </button>
+
+    <div class="header-status" id="headerStatus" aria-live="polite">
+      <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+      <span id="statusLabel">Обложка</span>
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="overviewBtn" type="button" title="Обзор разворотов (G)" aria-label="Обзор разворотов">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4">
+          <rect x="2.5" y="3" width="6.2" height="5.5" rx="0.8" />
+          <rect x="11.3" y="3" width="6.2" height="5.5" rx="0.8" />
+          <rect x="2.5" y="11.5" width="6.2" height="5.5" rx="0.8" />
+          <rect x="11.3" y="11.5" width="6.2" height="5.5" rx="0.8" />
+        </svg>
+        <span class="btn-label">Обзор</span>
+      </button>
+
+      <button class="icon-btn" id="zoomBtn" type="button" title="Увеличить разворот (Z)" aria-label="Увеличить разворот">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="9" cy="9" r="5.5" />
+          <path d="M13.2 13.2L17 17" stroke-linecap="round" />
+          <path d="M9 6.8v4.4M6.8 9h4.4" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <button class="icon-btn" id="fullscreenBtn" type="button" title="Полный экран (F)" aria-label="Полный экран">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main exhibition stage -->
+  <main class="stage" id="stage">
+    <!-- Subtle entry caption shown alongside closed cover -->
+    <div class="cover-cta" id="coverCta">
+      <div class="cover-eyebrow">Аудио-зин · 11 разворотов · <span id="coverDuration">09:09</span></div>
+      <h1 class="cover-heading">ЗИН "О МЕЛОЧАХ"</h1>
+      <p class="cover-sub">Ника Родионова</p>
+      <div class="cover-buttons">
+        <button class="btn-primary" id="startWithAudioBtn" type="button">
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
+            <path d="M4 2.5l9 5.5-9 5.5V2.5z" />
+          </svg>
+          Открыть со звуком
+        </button>
+        <button class="btn-ghost" id="startSilentBtn" type="button">полистать без звука</button>
+      </div>
+    </div>
+
+    <!-- Subtle ending caption shown alongside closed back cover -->
+    <div class="end-cta" id="endCta">
+      <div class="cover-eyebrow">Финал · 2026</div>
+      <p class="end-heading">СПАСИБО ЗА ВНИМАНИЕ!</p>
+      <div class="cover-buttons">
+        <button class="btn-primary" id="replayBtn" type="button">
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9L2.5 5.7" />
+            <path d="M2.5 2.5v3.2h3.2" />
+          </svg>
+          С разворота 1
+        </button>
+        <button class="btn-ghost" id="toCoverBtn" type="button">к обложке</button>
+      </div>
+    </div>
+
+    <!-- 3D Book viewport -->
+    <div class="book-wrap" id="bookWrap">
+      <div class="book-scene" id="bookScene">
+        <div class="book" id="book">
+          <!-- Static spread thickness stacks -->
+          <div class="page-stack stack-left" id="stackLeft" aria-hidden="true"></div>
+          <div class="page-stack stack-right" id="stackRight" aria-hidden="true"></div>
+
+          <!-- Static base left page -->
+          <div class="page-slot slot-left" id="slotLeft">
+            <img id="baseLeftImg" alt="" draggable="false" />
+            <div class="gutter-shadow gutter-left" aria-hidden="true"></div>
+            <div class="page-cast-shadow" id="leftCastShadow" aria-hidden="true"></div>
+            <button class="page-hit hit-prev" id="hitPrev" type="button" aria-label="Предыдущий разворот"></button>
+          </div>
+
+          <!-- Static base right page -->
+          <div class="page-slot slot-right" id="slotRight">
+            <img id="baseRightImg" alt="" draggable="false" />
+            <div class="gutter-shadow gutter-right" aria-hidden="true"></div>
+            <div class="page-cast-shadow" id="rightCastShadow" aria-hidden="true"></div>
+            <button class="page-hit hit-next" id="hitNext" type="button" aria-label="Следующий разворот"></button>
+          </div>
+
+          <!-- 3D turning leaf -->
+          <div class="turning-leaf" id="turningLeaf" aria-hidden="true">
+            <div class="leaf-face leaf-front">
+              <img id="leafFrontImg" alt="" draggable="false" />
+              <div class="gutter-shadow gutter-right"></div>
+              <div class="leaf-sheen sheen-front" id="sheenFront"></div>
+            </div>
+            <div class="leaf-face leaf-back">
+              <img id="leafBackImg" alt="" draggable="false" />
+              <div class="gutter-shadow gutter-left"></div>
+              <div class="leaf-sheen sheen-back" id="sheenBack"></div>
+            </div>
+          </div>
+
+          <!-- Center spine hairline when open -->
+          <div class="spine-line" id="spineLine" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Subtle floating hint for first-time click-to-flip -->
+      <div class="stage-hint" id="stageHint" aria-hidden="true">
+        <span>← → клавиши · клик по краю страницы · пробел — звук</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Two minimalist control plates -->
+  <footer class="controls-dock" aria-label="Управление зином">
+    <!-- PLATE 1: Audio timeline of spreads (NO preface!) -->
+    <section class="plate plate-audio" aria-label="Звуковая дорожка разворотов">
+      <button class="play-btn" id="playPauseBtn" type="button" aria-label="Воспроизвести звук" title="Воспроизвести / пауза (Пробел)">
+        <svg class="icon-play" viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true">
+          <path d="M4.2 2.4l9.1 5.6-9.1 5.6V2.4z" />
+        </svg>
+        <svg class="icon-pause" viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true">
+          <rect x="3.5" y="2.5" width="3.2" height="11" rx="0.7" />
+          <rect x="9.3" y="2.5" width="3.2" height="11" rx="0.7" />
+        </svg>
+      </button>
+
+      <div class="timecode time-current" id="timeCurrent">00:00</div>
+
+      <div class="timeline-shell" id="timelineShell">
+        <div class="timeline-tooltip" id="timelineTooltip" role="tooltip">Разворот 1 · 00:00</div>
+        <div class="timeline-track" id="timelineTrack" role="slider" tabindex="0" aria-label="Перемотка звуковой дорожки разворотов" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <!-- Segmented markers injected by app.js (spreads 1..11) -->
+          <div class="timeline-segments" id="timelineSegments"></div>
+          <div class="timeline-thumb" id="timelineThumb" aria-hidden="true"></div>
+        </div>
+        <div class="timeline-labels" id="timelineLabels" aria-hidden="true"></div>
+      </div>
+
+      <div class="timecode time-total" id="timeTotal">09:09</div>
+
+      <button class="mute-btn" id="muteBtn" type="button" aria-label="Выключить звук" title="Звук (M)">
+        <svg class="icon-vol-on" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 7.8h3.2L11 4.2v11.6l-4.3-3.6H3.5z" />
+          <path d="M13.8 7.1a4 4 0 0 1 0 5.8" />
+          <path d="M16 4.9a7 7 0 0 1 0 10.2" />
+        </svg>
+        <svg class="icon-vol-off" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 7.8h3.2L11 4.2v11.6l-4.3-3.6H3.5z" />
+          <path d="M14 7.5l4 5M18 7.5l-4 5" />
+        </svg>
+      </button>
+    </section>
+
+    <!-- PLATE 2: Page/spread navigation (prev, next, jump input) -->
+    <section class="plate plate-pages" aria-label="Перелистывание страниц">
+      <button class="nav-btn" id="prevBtn" type="button" title="Предыдущий разворот (←)" aria-label="Предыдущий разворот">
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 3L5 8l5 5" />
+        </svg>
+        <span>Назад</span>
+      </button>
+
+      <div class="jump-group">
+        <button class="edge-pill" id="jumpCoverBtn" type="button" title="Перейти к обложке (0)">Обл.</button>
+
+        <form class="jump-form" id="jumpForm" autocomplete="off">
+          <label class="sr-only" for="jumpInput">Номер разворота (0 — обложка, 1–11 — развороты, 12 — финал)</label>
+          <span class="jump-prefix">разворот</span>
+          <input
+            class="jump-input"
+            id="jumpInput"
+            type="text"
+            inputmode="numeric"
+            value="0"
+            aria-label="Введите номер разворота от 0 до 12"
+            title="0 — обложка, 1–11 — развороты, 12 — финал"
+          />
+          <span class="jump-total">/ 11</span>
+        </form>
+
+        <span class="pages-meta" id="pagesMeta" title="Номера страниц в PDF">стр. 1</span>
+
+        <button class="edge-pill" id="jumpEndBtn" type="button" title="Перейти к задней обложке (12)">Финал</button>
+      </div>
+
+      <button class="nav-btn" id="nextBtn" type="button" title="Следующий разворот (→)" aria-label="Следующий разворот">
+        <span>Вперёд</span>
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 3l5 5-5 5" />
+        </svg>
+      </button>
+    </section>
+
+    <div class="contact-line">
+      <span>по вопросам сотрудничества и предложениям — </span>
+      <a href="mailto:nikasquars.art@yandex.ru">nikasquars.art@yandex.ru</a>
+    </div>
+  </footer>
+
+  <!-- Contact-sheet Overview Overlay -->
+  <div class="modal-overlay" id="overviewModal" hidden aria-modal="true" role="dialog" aria-label="Обзор всех разворотов">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h2>Обзор зина</h2>
+          <p class="modal-sub">Обложка · 11 разворотов с аудио · задняя обложка</p>
+        </div>
+        <button class="icon-btn" id="closeOverviewBtn" type="button" aria-label="Закрыть обзор">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M5 5l10 10M15 5L5 15" />
+          </svg>
+        </button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <!-- High-resolution Zoom Lightbox -->
+  <div class="modal-overlay zoom-overlay" id="zoomModal" hidden aria-modal="true" role="dialog" aria-label="Увеличенный просмотр">
+    <button class="zoom-close" id="closeZoomBtn" type="button" aria-label="Закрыть увеличение">
+      <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path d="M5 5l10 10M15 5L5 15" />
+      </svg>
+    </button>
+    <div class="zoom-stage" id="zoomStage">
+      <div class="zoom-spread" id="zoomSpread">
+        <img id="zoomLeftImg" alt="" draggable="false" />
+        <img id="zoomRightImg" alt="" draggable="false" />
+      </div>
+    </div>
+    <div class="zoom-caption" id="zoomCaption"></div>
+  </div>
+
+  <audio id="audioPlayer" preload="auto"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
